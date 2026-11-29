@@ -9,8 +9,6 @@
     content="An intimate four-table boutique restaurant at No. 62/A Bonavista Rd, Nuwara Eliya, Sri Lanka, serving freshly prepared breakfasts, lunches, and dinners."
   />
 
-
-  <!-- Browser Tab Favicon -->
   <link id="siteFavicon" rel="icon" type="image/png" href="image_ba9726.png" />
   <link id="siteAppleIcon" rel="apple-touch-icon" href="image_ba9726.png" />
 
@@ -24,6 +22,11 @@
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   />
+
+<!-- Browser Tab Favicon & Fallbacks -->
+  <link id="siteFavicon" rel="icon" type="image/png" sizes="32x32" href="image_ba9726.png" />
+  <link id="siteShortcutIcon" rel="shortcut icon" href="image_ba9726.png" />
+  <link id="siteAppleIcon" rel="apple-touch-icon" href="image_ba9726.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -51,532 +54,7 @@
     };
   </script>
 
-  <style>
-    :root {
-      --linen-light: #FCF8F0;
-      --linen-warm: #F5EFE2;
-      --paper: #FFFDF8;
-      --espresso-dark: #1A100B;
-      --espresso: #2B1B13;
-      --espresso-soft: #5C4438;
-      --brass: #C49E5A;
-      --brass-dark: #8F6A2E;
-      --brass-pale: #E3CA94;
-      --hairline: rgba(143, 106, 46, 0.22);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--linen-light);
-      color: var(--espresso);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    }
-
-    .linen-grain {
-      background-image: radial-gradient(rgba(143, 106, 46, 0.05) 1px, transparent 0);
-      background-size: 24px 24px;
-    }
-
-    .hd-photo {
-      image-rendering: -webkit-optimize-contrast;
-      backface-visibility: hidden;
-      transform: translateZ(0);
-    }
-
-    .editorial-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-    }
-    .editorial-kicker::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: var(--brass);
-    }
-
-    /* Header brand starts hidden at top and reveals on scroll */
-    #headerBrandReveal {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo), visibility 0.4s ease;
-    }
-    #siteHeader.is-scrolled #headerBrandReveal {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .nav-link {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(252, 248, 240, 0.85);
-      padding-bottom: 4px;
-      border-bottom: 1px solid transparent;
-      transition: color 0.25s ease, border-color 0.25s ease;
-      white-space: nowrap;
-    }
-    .nav-link:hover,
-    .nav-link[aria-current="location"] {
-      color: var(--brass-pale);
-      border-bottom-color: var(--brass-pale);
-    }
-
-    .btn-brass {
-      background: linear-gradient(135deg, #D5B272 0%, #B78E48 100%);
-      color: #1A100B;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      box-shadow: 0 10px 24px rgba(26, 16, 11, 0.22);
-      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, filter 0.28s ease;
-    }
-    .btn-brass:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-      box-shadow: 0 14px 30px rgba(26, 16, 11, 0.3);
-    }
-
-    #scrollProgress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2.5px;
-      width: 0%;
-      z-index: 60;
-      background: linear-gradient(90deg, #B78E48, #F5E2B3);
-      transition: width 0.1s linear;
-    }
-
-    .hero-stage {
-      position: relative;
-      min-height: 820px;
-      background-color: #140C08;
-      overflow: hidden;
-    }
-    .hero-stage::after {
-      content: '';
-      position: absolute;
-      inset: 18px;
-      border: 1px solid rgba(227, 202, 148, 0.22);
-      pointer-events: none;
-      z-index: 8;
-    }
-    .hero-backdrop {
-      animation: heroSlowZoom 22s ease-in-out infinite alternate;
-    }
-    @keyframes heroSlowZoom {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.07); }
-    }
-    .hero-lantern-effect {
-      background: radial-gradient(circle at 68% 36%, rgba(245, 204, 122, 0.22), transparent 52%);
-      animation: lanternFlicker 5.5s ease-in-out infinite;
-    }
-    @keyframes lanternFlicker {
-      0%, 100% { opacity: 0.72; }
-      50% { opacity: 1; }
-    }
-    .hero-light-sweep {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 35%, rgba(245, 226, 179, 0.08) 50%, transparent 65%);
-      animation: sweepBeam 8s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes sweepBeam {
-      0%, 100% { transform: translateX(-60%); opacity: 0; }
-      50% { transform: translateX(60%); opacity: 1; }
-    }
-    .hero-overlay {
-      background: linear-gradient(
-        90deg,
-        rgba(20, 12, 8, 0.92) 0%,
-        rgba(20, 12, 8, 0.78) 54%,
-        rgba(20, 12, 8, 0.45) 100%
-      );
-    }
-
-    .sparkle-field {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .sparkle-ball {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
-      background: #F5E2B3;
-      box-shadow: 0 0 10px rgba(245, 226, 179, 0.85);
-      opacity: 0;
-      animation: sparkleFloat 6s ease-in-out infinite;
-    }
-    .sparkle-ball.b1 { top: 22%; left: 18%; animation-delay: 0s; }
-    .sparkle-ball.b2 { top: 38%; left: 42%; animation-delay: 1.1s; }
-    .sparkle-ball.b3 { top: 64%; left: 26%; animation-delay: 2.2s; }
-    .sparkle-ball.b4 { top: 28%; left: 74%; animation-delay: 0.7s; }
-    .sparkle-ball.b5 { top: 52%; left: 82%; animation-delay: 1.8s; }
-    .sparkle-ball.b6 { top: 75%; left: 60%; animation-delay: 3.1s; }
-    .sparkle-ball.b7 { top: 16%; left: 56%; animation-delay: 2.7s; }
-    .sparkle-ball.b8 { top: 82%; left: 14%; animation-delay: 4.0s; }
-    @keyframes sparkleFloat {
-      0%, 100% { opacity: 0; transform: translateY(8px) scale(0.6); }
-      50% { opacity: 0.85; transform: translateY(-10px) scale(1.15); }
-    }
-
-    .hero-logo-circle {
-      display: inline-flex;
-      padding: 6px;
-      border-radius: 9999px;
-      border: 1px solid rgba(227, 202, 148, 0.55);
-      background: rgba(252, 248, 240, 0.08);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.52),
-        0 0 34px rgba(215, 189, 135, 0.3);
-      animation: logoCirclePulse 4s ease-in-out infinite;
-    }
-    @keyframes logoCirclePulse {
-      0%, 100% { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 24px rgba(215, 189, 135, 0.24); }
-      50% { box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), 0 0 40px rgba(227, 202, 148, 0.48); }
-    }
-
-    .hero-stagger > * {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: heroFadeUp 0.65s var(--ease-out-expo) forwards;
-    }
-    .hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
-    .hero-stagger > *:nth-child(2) { animation-delay: 0.14s; }
-    .hero-stagger > *:nth-child(3) { animation-delay: 0.23s; }
-    .hero-stagger > *:nth-child(4) { animation-delay: 0.32s; }
-    .hero-stagger > *:nth-child(5) { animation-delay: 0.41s; }
-
-    @keyframes heroFadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .gold-foil-text {
-      background: linear-gradient(110deg, #C9A663 15%, #F5E2B3 48%, #B89455 82%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: goldFoilSweep 4.5s ease-in-out infinite;
-    }
-    @keyframes goldFoilSweep {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .live-pulse {
-      animation: liveDotPulse 2.4s ease-in-out infinite;
-    }
-    @keyframes liveDotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
-      50% { opacity: 0.75; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
-    }
-
-    .editorial-card {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--hairline);
-      box-shadow: 0 14px 38px rgba(43, 27, 19, 0.05);
-      transition: transform 0.38s var(--ease-out-expo), box-shadow 0.38s ease, border-color 0.38s ease;
-    }
-    .editorial-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(184, 148, 85, 0.55);
-      box-shadow: 0 22px 48px rgba(43, 27, 19, 0.1);
-    }
-    .service-icon-badge {
-      transition: transform 0.4s var(--ease-out-expo), background-color 0.3s ease, color 0.3s ease;
-    }
-    .editorial-card:hover .service-icon-badge {
-      transform: scale(1.08);
-      background-color: var(--espresso-dark);
-      color: var(--brass-pale);
-    }
-
-    .gallery-card {
-      overflow: hidden;
-      border: 1px solid var(--hairline);
-      background: var(--espresso-dark);
-      box-shadow: 0 18px 42px rgba(43, 27, 19, 0.12);
-      transition: transform 0.42s var(--ease-out-expo), box-shadow 0.42s ease, border-color 0.42s ease;
-    }
-    .gallery-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(227, 202, 148, 0.7);
-      box-shadow: 0 26px 52px rgba(43, 27, 19, 0.2);
-    }
-    .gallery-image {
-      transition: transform 0.8s var(--ease-out-expo), filter 0.6s ease;
-      filter: saturate(0.98) contrast(1.02);
-    }
-    .gallery-card:hover .gallery-image {
-      transform: scale(1.03);
-      filter: saturate(1.02) contrast(1.03);
-    }
-    .gallery-caption-wrap {
-      transition: transform 0.38s var(--ease-out-expo);
-    }
-    .gallery-card:hover .gallery-caption-wrap {
-      transform: translateY(-3px);
-    }
-
-    .exp-filter-btn {
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-    .exp-filter-btn[aria-pressed="true"] {
-      background-color: var(--espresso-dark);
-      color: var(--brass-pale);
-      border-color: var(--espresso-dark);
-      box-shadow: 0 8px 20px rgba(26, 16, 11, 0.15);
-    }
-    .experience-card {
-      background: var(--paper);
-      border: 1px solid var(--hairline);
-      box-shadow: 0 14px 38px rgba(43, 27, 19, 0.06);
-      transition: transform 0.42s var(--ease-out-expo), box-shadow 0.42s ease, border-color 0.42s ease;
-    }
-    .experience-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(184, 148, 85, 0.6);
-      box-shadow: 0 24px 50px rgba(43, 27, 19, 0.13);
-    }
-    .experience-photo {
-      width: 100%;
-      height: auto;
-      display: block;
-      image-rendering: -webkit-optimize-contrast;
-      backface-visibility: hidden;
-      transform: translateZ(0);
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
-    }
-    .eq-bars span {
-      width: 2.5px;
-      height: 4px;
-      background: var(--brass);
-      border-radius: 2px;
-      transition: height 0.2s ease;
-    }
-    .eq-playing .eq-bars span:nth-child(1) { animation: eqBounce 0.8s ease-in-out infinite; }
-    .eq-playing .eq-bars span:nth-child(2) { animation: eqBounce 0.6s ease-in-out 0.15s infinite; }
-    .eq-playing .eq-bars span:nth-child(3) { animation: eqBounce 0.9s ease-in-out 0.3s infinite; }
-    .eq-playing .eq-bars span:nth-child(4) { animation: eqBounce 0.7s ease-in-out 0.2s infinite; }
-    @keyframes eqBounce {
-      0%, 100% { height: 4px; }
-      50% { height: 16px; }
-    }
-
-    .sound-button {
-      transition: transform 0.28s var(--ease-out-expo), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-    }
-    .sound-button:hover {
-      transform: translateY(-2px);
-    }
-    .sound-button[aria-pressed="true"] {
-      background: var(--espresso-dark);
-      color: var(--linen-light);
-      border-color: var(--brass);
-      box-shadow: 0 12px 28px rgba(26, 16, 11, 0.18);
-    }
-
-    .reveal-block {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
-    }
-    .reveal-block.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .stagger-group > * {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
-    }
-    .stagger-group.is-visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
-    .stagger-group.is-visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.12s; }
-    .stagger-group.is-visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.19s; }
-    .stagger-group.is-visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.26s; }
-    .stagger-group.is-visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.33s; }
-    .stagger-group.is-visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.40s; }
-    .stagger-group.is-visible > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.47s; }
-
-    .page-fade-in {
-      animation: pageFadeIn 0.45s var(--ease-out-expo) forwards;
-    }
-    @keyframes pageFadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    #lightboxModal.is-open {
-      animation: lightboxFadeIn 0.3s ease forwards;
-    }
-    #lightboxModal.is-open #lightboxImg {
-      animation: lightboxZoomIn 0.38s var(--ease-out-expo) forwards;
-    }
-    @keyframes lightboxFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes lightboxZoomIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    #backToTop {
-      position: fixed;
-      right: 22px;
-      bottom: 24px;
-      z-index: 35;
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(227, 202, 148, 0.45);
-      background: var(--espresso-dark);
-      color: var(--linen-light);
-      display: grid;
-      place-items: center;
-      border-radius: 2px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo), border-color 0.3s ease, color 0.3s ease;
-    }
-    #backToTop:hover {
-      border-color: var(--brass-pale);
-      color: var(--brass-pale);
-      transform: translateY(-2px);
-    }
-    #backToTop.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 767px) {
-      .hero-stage { min-height: 760px; }
-      .hero-stage::after { inset: 10px; }
-      .hero-overlay {
-        background: linear-gradient(
-          180deg,
-          rgba(20, 12, 8, 0.56) 0%,
-          rgba(20, 12, 8, 0.86) 58%,
-          rgba(20, 12, 8, 0.96) 100%
-        );
-      }
-      #backToTop { bottom: 80px; right: 16px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-backdrop,
-      .hero-lantern-effect,
-      .hero-light-sweep,
-      .hero-stage::after,
-      .sparkle-ball,
-      .hero-logo-circle,
-      .gold-foil-text,
-      .live-pulse,
-      .hero-stagger > *,
-      .reveal-block,
-      .stagger-group > *,
-      .page-fade-in {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-      }
-      #headerBrandReveal {
-        transition: none !important;
-      }
-      .gold-foil-text {
-        color: #D7BD87;
-        -webkit-text-fill-color: #D7BD87;
-      }
-      * { scroll-behavior: auto !important; }
-    }
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "The Rustique Restaurant — Exodus Dining",
-    "url": "https://www.therustiquerestaurant.com/",
-    "email": "reservations@therustiquerestaurant.com",
-    "telephone": "+94716986611",
-    "sameAs": [
-      "https://www.instagram.com/the_rustique_restaurant/",
-      "https://web.facebook.com/profile.php?id=61596687677093"
-    ],
-    "hasMap": "https://www.google.com/maps/place/The+Rustique+Restaurant+-+Exodus+Dining/@6.9549971,80.7750989,16z/data=!4m6!3m5!1s0x3ae381d28988ccb3:0x73891db152b2cc31!8m2!3d6.9560861!4d80.7749261!16s%2Fg%2F11p3651cpv?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 6.9560861,
-      "longitude": 80.7749261
-    },
-    "description": "An intimate four-table boutique restaurant at No. 62/A Bonavista Rd, Nuwara Eliya, Sri Lanka, serving freshly prepared breakfasts, lunches, and dinners.",
-    "servesCuisine": ["Sri Lankan", "Western", "Freshly Prepared"],
-    "priceRange": "$$",
-    "acceptsReservations": true,
-    "image": "https://www.therustiquerestaurant.com/IMG_8895_beb93e.jpg",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "No. 62/A Bonavista Rd",
-      "postalCode": "22200",
-      "addressLocality": "Nuwara Eliya",
-      "addressRegion": "Central Province",
-      "addressCountry": "LK"
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "07:30",
-        "closes": "10:30"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "12:00",
-        "closes": "15:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "18:30",
-        "closes": "22:00"
-      }
-    ]
-  }
-  </script>
-  
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="antialiased linen-grain">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:bg-paper focus:text-espresso-dark focus:px-4 focus:py-2 focus:border focus:border-brass">
@@ -625,6 +103,15 @@
           </nav>
 
           <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="openSanctuaryPopup(true)"
+              class="hidden md:inline-flex rounded-sm px-2.5 py-2 border border-brass-pale/35 text-brass-pale hover:bg-brass-pale/15 text-[10px] font-bold uppercase tracking-[0.12em] items-center gap-1.5 whitespace-nowrap shrink-0 transition"
+              title="Sanctuary Dining Note"
+            >
+              <i class="fa-solid fa-bell-concierge text-xs"></i>
+              <span>4 Tables</span>
+            </button>
             <a
               href="mailto:reservations@therustiquerestaurant.com"
               class="hidden lg:inline-flex rounded-sm px-3 py-2 border border-brass-pale/45 text-linen-light hover:bg-brass-pale/15 text-[10px] font-bold uppercase tracking-[0.12em] items-center gap-1.5 whitespace-nowrap shrink-0 transition"
@@ -681,9 +168,7 @@
     </header>
 
     <main id="main-content">
-      <!-- =========================================================
-           HERO SECTION
-           ========================================================= -->
+      <!-- HERO SECTION WITH ANIMATED BACKDROPS -->
       <section id="home" class="hero-stage flex items-center py-20 lg:py-28">
         <div class="absolute inset-0 z-0 overflow-hidden">
           <img
@@ -693,7 +178,8 @@
             onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1A100B/FCF8F0?text=The+Rustique+Sanctuary';"
             class="hero-backdrop hd-photo w-full h-full object-cover object-center"
           />
-          <div class="hero-lantern-effect absolute inset-0"></div>
+          <div class="hero-lantern-effect absolute inset-0" aria-hidden="true"></div>
+          <div class="hero-mist-layer" aria-hidden="true"></div>
           <div class="hero-light-sweep" aria-hidden="true"></div>
           <div class="sparkle-field" aria-hidden="true">
             <span class="sparkle-ball b1"></span>
@@ -761,9 +247,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           LIVE NUWARA ELIYA SANCTUARY TELEMETRY BAR
-           ========================================================= -->
+      <!-- LIVE TELEMETRY BAR -->
       <div class="bg-espresso text-linen-light border-b border-brass-pale/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] tracking-[0.14em] uppercase">
           <div class="flex items-center gap-3">
@@ -785,10 +269,8 @@
         </div>
       </div>
 
-      <!-- =========================================================
-           THE SANCTUARY STORY
-           ========================================================= -->
-      <section id="about" class="py-24 lg:py-28 bg-linen-light border-b border-brass-dark/15">
+      <!-- SANCTUARY STORY -->
+      <section id="about" class="section-ambient-glow py-24 lg:py-28 bg-linen-light border-b border-brass-dark/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div class="lg:col-span-6 space-y-6">
@@ -841,7 +323,7 @@
               <div class="space-y-3 pt-8 sm:pt-12">
                 <button
                   type="button"
-                  onclick="openLightbox(2)"
+                  onclick="openLightbox(1)"
                   class="gallery-card block w-full rounded-sm text-left group"
                   aria-label="Inspect slatted timber partition photograph"
                 >
@@ -860,9 +342,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           LIVE NUWARA ELIYA WEATHER
-           ========================================================= -->
+      <!-- LIVE NUWARA ELIYA WEATHER -->
       <section id="climate" class="py-20 bg-linen-warm border-b border-brass-dark/15">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="text-center mb-10">
@@ -936,9 +416,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           SERVICE TIMINGS
-           ========================================================= -->
+      <!-- SERVICE TIMINGS -->
       <section id="timings" class="py-20 bg-linen-light border-b border-brass-dark/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="text-center mb-12">
@@ -1021,10 +499,8 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           FRESHLY PREPARED DINING
-           ========================================================= -->
-      <section id="menus" class="py-24 bg-linen-warm border-b border-brass-dark/15">
+      <!-- FRESHLY PREPARED DINING -->
+      <section id="menus" class="section-ambient-glow py-24 bg-linen-warm border-b border-brass-dark/15">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="editorial-kicker">Cooked Fresh to Order</span>
@@ -1112,9 +588,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           GUEST EXPERIENCES — FULL UNCROPPED VIEW + EXODUS FILLERS
-           ========================================================= -->
+      <!-- GUEST EXPERIENCES -->
       <section id="experiences" class="py-24 bg-linen-light border-b border-brass-dark/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
@@ -1134,7 +608,7 @@
                 onclick="filterExperiences('all')"
                 data-exp-filter="all"
                 aria-pressed="true"
-                class="exp-filter-btn px-4 py-2.5 rounded-sm border border-brass-dark/30 bg-paper text-espresso-dark text-[11px] font-bold uppercase tracking-[0.15em]"
+                class="exp-filter-btn is-active px-4 py-2.5 rounded-sm border border-brass-dark/30 bg-paper text-espresso-dark text-[11px] font-bold uppercase tracking-[0.15em]"
               >
                 All Moments
               </button>
@@ -1159,7 +633,6 @@
             </div>
           </div>
 
-          <!-- Featured Evening Feast Spotlight Card (Full Uncropped Image) -->
           <article
             data-exp-category="dinner"
             class="experience-card rounded-sm overflow-hidden mb-8 grid grid-cols-1 lg:grid-cols-12 items-stretch"
@@ -1215,7 +688,6 @@
             </div>
           </article>
 
-          <!-- Upper 3-Column Grid + Exodus Dining Note in Column 3's Lower Space -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start stagger-group">
             <article data-exp-category="breakfast" class="experience-card rounded-sm overflow-hidden">
               <button
@@ -1283,7 +755,6 @@
               </div>
             </article>
 
-            <!-- Column 3: Dinner Card + Exodus Dining Note Filling the Space Below It -->
             <div class="space-y-7">
               <article data-exp-category="dinner" class="experience-card rounded-sm overflow-hidden">
                 <button
@@ -1332,7 +803,6 @@
             </div>
           </div>
 
-          <!-- Centered Food Quote in the Middle -->
           <div class="my-10 editorial-card rounded-sm p-8 sm:p-11 bg-paper text-center">
             <span class="text-[10.5px] font-bold uppercase tracking-[0.22em] text-brass-dark block mb-3">
               Around Our Table in the Highlands
@@ -1345,9 +815,7 @@
             </p>
           </div>
 
-          <!-- Lower 3-Column Grid + Exodus Dining Note Filling Column 1's Lower Space -->
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start stagger-group">
-            <!-- Column 1: Breakfast5 Card + Exodus Dining Note Filling the Space Below It -->
             <div class="space-y-7">
               <article data-exp-category="breakfast" class="experience-card rounded-sm overflow-hidden">
                 <button
@@ -1481,9 +949,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           EXODUS IN MOTION — CINEMATIC BRAND FILM
-           ========================================================= -->
+      <!-- EXODUS IN MOTION -->
       <section id="film" class="py-24 bg-espresso-dark text-linen-light border-b border-brass-pale/20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
@@ -1520,9 +986,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           INTERIOR GALLERY WITH LIGHTBOX
-           ========================================================= -->
+      <!-- INTERIOR GALLERY -->
       <section id="gallery" class="py-24 bg-linen-warm border-b border-brass-dark/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -1611,9 +1075,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           AMBIENT HIGHLAND SOUNDSCAPE
-           ========================================================= -->
+      <!-- AMBIENT HIGHLAND SOUNDSCAPE -->
       <section id="soundscape" class="py-20 bg-linen-light border-b border-brass-dark/15">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal-block">
           <span class="editorial-kicker">Listen to the Highlands</span>
@@ -1694,9 +1156,7 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           LOCATION, EMAIL, SOCIAL & DIRECT WHATSAPP ENQUIRY
-           ========================================================= -->
+      <!-- LOCATION & CONTACT -->
       <section id="location" class="py-24 bg-linen-warm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 reveal-block">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -1944,16 +1404,13 @@
           <a href="#location" class="hover:text-brass-pale transition">Location</a>
         </nav>
         <div class="pt-6 border-t border-brass-pale/15 text-[11px] tracking-[0.12em] text-linen-light/55">
-          © <span id="copyrightYear">2026</span> The Rustique Restaurant — Exodus Dining. All rights reserved.<br>
-          Designed and Developed by Shan Ashley Perera
+          © <span id="copyrightYear">2026</span> The Rustique Restaurant — Exodus Dining. All rights reserved.
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- =========================================================
-       DEDICATED WHATSAPP & EMAIL TABLE ENQUIRY PAGE (#reserve)
-       ========================================================= -->
+  <!-- DEDICATED WHATSAPP & EMAIL TABLE ENQUIRY PAGE (#reserve) -->
   <section
     id="reservation-page"
     class="hidden min-h-screen bg-linen-light text-espresso page-fade-in"
@@ -2270,6 +1727,85 @@
     </div>
   </section>
 
+  <!-- CONCEPT-MATCHED SANCTUARY CONCIERGE POP-UP MODAL -->
+  <div
+    id="sanctuaryPopup"
+    class="fixed inset-0 z-[80] hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sanctuaryPopupTitle"
+    onclick="closeSanctuaryPopup(true)"
+  >
+    <div class="sanctuary-popup-card max-w-lg w-full rounded-sm p-7 sm:p-9 text-linen-light" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeSanctuaryPopup(true)"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full border border-brass-pale/30 bg-espresso-dark/80 text-linen-light/80 hover:text-brass-pale hover:border-brass-pale flex items-center justify-center transition"
+        aria-label="Close sanctuary welcome note"
+      >
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div class="flex items-center gap-3.5 mb-5">
+        <img
+          src="image_ba9726.png"
+          alt="The Rustique Restaurant emblem"
+          onerror="this.onerror=null;this.src='IMG_3964_beb93e.jpeg';"
+          class="hd-photo w-12 h-12 rounded-full object-contain bg-linen-light border border-brass-pale/60 p-0.5 shrink-0"
+        />
+        <div>
+          <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-brass-pale">
+            Exodus Dining • Nuwara Eliya
+          </span>
+          <span id="popupSeatingBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-sm bg-brass/20 border border-brass-pale/35 text-[10px] font-bold uppercase tracking-[0.14em] text-brass-pale">
+            Four Intimate Tables
+          </span>
+        </div>
+      </div>
+
+      <h2 id="sanctuaryPopupTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-linen-light leading-tight">
+        A Quiet Table in the Mist, <span class="italic font-normal text-brass-pale">Cooked Fresh for You</span>
+      </h2>
+
+      <p class="text-xs sm:text-sm text-linen-light/80 leading-relaxed mt-3.5">
+        Welcome to <strong class="text-linen-light">The Rustique Restaurant</strong> at No. 62/A Bonavista Rd. Because we host just <strong class="text-brass-pale">four intimate tables</strong> and prepare every dish fresh to order—with at least <strong class="text-brass-pale">1 hour of preparation notice</strong>—we share today’s menu and confirm seating personally via WhatsApp or email.
+      </p>
+
+      <div class="mt-5 p-4 rounded-sm bg-[#120A07]/90 border border-brass-pale/25 grid grid-cols-3 gap-2 text-center text-[10px] uppercase tracking-[0.12em]">
+        <div>
+          <span class="block font-serif text-lg text-brass-pale font-semibold">4 Tables</span>
+          <span class="text-linen-light/65">Calm Seating</span>
+        </div>
+        <div class="border-x border-brass-pale/15">
+          <span class="block font-serif text-lg text-brass-pale font-semibold">1 Hr Lead</span>
+          <span class="text-linen-light/65">Fresh Kitchen</span>
+        </div>
+        <div>
+          <span class="block font-serif text-lg text-brass-pale font-semibold">3 Meals</span>
+          <span class="text-linen-light/65">Daily Service</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          onclick="proceedFromPopupToEnquiry()"
+          class="flex-1 btn-brass rounded-sm py-3.5 px-5 text-[11px] flex items-center justify-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Check Table &amp; Menu</span>
+        </button>
+        <button
+          type="button"
+          onclick="closeSanctuaryPopup(true)"
+          class="px-5 py-3.5 rounded-sm border border-brass-pale/35 text-linen-light/85 hover:text-brass-pale hover:border-brass-pale text-[11px] font-bold uppercase tracking-[0.14em] transition"
+        >
+          Explore Sanctuary
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Floating WhatsApp Bar -->
   <div id="mobileStickyBar" class="md:hidden fixed bottom-3 left-3 right-3 z-35">
     <button
@@ -2341,794 +1877,6 @@
     </div>
   </div>
 
-  <script>
-    const WHATSAPP_NUMBER = '94716986611';
-    const RESERVATIONS_EMAIL = 'reservations@therustiquerestaurant.com';
-    const PREP_LEAD_MINUTES = 60; // 1 hour minimum lead time because all food is cooked fresh to order
-
-    // Ensure browser tab favicon loads with automatic fallback
-    (function ensureFavicon() {
-      const probe = new Image();
-      probe.onerror = () => {
-        const icon = document.getElementById('siteFavicon');
-        const apple = document.getElementById('siteAppleIcon');
-        if (icon) {
-          icon.type = 'image/jpeg';
-          icon.href = 'IMG_3964_beb93e.jpeg';
-        }
-        if (apple) {
-          apple.href = 'IMG_3964_beb93e.jpeg';
-        }
-      };
-      probe.src = 'image_ba9726.png';
-    })();
-
-    function filterExperiences(category) {
-      document.querySelectorAll('[data-exp-filter]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.expFilter === category));
-      });
-      document.querySelectorAll('[data-exp-category]').forEach(card => {
-        const show = category === 'all' || card.dataset.expCategory === category;
-        card.classList.toggle('hidden', !show);
-      });
-    }
-
-    function copyEmailAddress() {
-      const label = document.getElementById('copyEmailLabel');
-      const setCopied = () => {
-        if (!label) return;
-        label.textContent = 'Copied';
-        setTimeout(() => { label.textContent = 'Copy'; }, 2500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(RESERVATIONS_EMAIL).then(setCopied).catch(() => {});
-      }
-    }
-
-    function toggleMobileMenu(forceClose = false) {
-      const menu = document.getElementById('mobileMenu');
-      const btn = document.getElementById('mobileMenuBtn');
-      const icon = document.getElementById('menuIcon');
-      const shouldClose = forceClose || !menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', shouldClose);
-      btn.setAttribute('aria-expanded', String(!shouldClose));
-      icon.className = shouldClose ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
-    }
-
-    function getSriLankaNowInfo() {
-      const now = new Date();
-      const dateParts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Colombo',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).formatToParts(now);
-      const dMap = Object.fromEntries(dateParts.map(p => [p.type, p.value]));
-      const dateStr = `${dMap.year}-${dMap.month}-${dMap.day}`;
-
-      const timeParts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Colombo',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).formatToParts(now);
-      const tMap = Object.fromEntries(timeParts.map(p => [p.type, Number(p.value)]));
-      const hour = tMap.hour === 24 ? 0 : tMap.hour;
-      const minutesFromMidnight = hour * 60 + tMap.minute;
-
-      const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-      const tomParts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Colombo',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).formatToParts(tomorrow);
-      const tomMap = Object.fromEntries(tomParts.map(p => [p.type, p.value]));
-      const tomorrowStr = `${tomMap.year}-${tomMap.month}-${tomMap.day}`;
-
-      return { dateStr, tomorrowStr, minutesFromMidnight };
-    }
-
-    function updateSanctuaryTelemetry() {
-      const clockEl = document.getElementById('slstClock');
-      const statusEl = document.getElementById('sanctuaryServiceBanner');
-      try {
-        const now = new Date();
-        const timeStr = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Colombo',
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true
-        }).format(now);
-        if (clockEl) clockEl.textContent = `${timeStr} SLST`;
-
-        const { minutesFromMidnight: mins } = getSriLankaNowInfo();
-
-        if (!statusEl) return;
-        if (mins >= 450 && mins <= 630) {
-          statusEl.innerHTML = '<span class="text-brass-pale font-bold">Highland Breakfast Service Open</span> • 1 hr fresh-cooking notice required';
-        } else if (mins >= 720 && mins <= 900) {
-          statusEl.innerHTML = '<span class="text-brass-pale font-bold">Highland Lunch Service Open</span> • 1 hr fresh-cooking notice required';
-        } else if (mins >= 1110 && mins <= 1320) {
-          statusEl.innerHTML = '<span class="text-brass-pale font-bold">Evening Dinner Service Open</span> • 1 hr fresh-cooking notice required';
-        } else if (mins < 450) {
-          statusEl.textContent = 'Morning Breakfast opens at 7:30 AM • Enquire at least 1 hr ahead';
-        } else if (mins < 720) {
-          statusEl.textContent = 'Highland Lunch opens at 12:00 PM • Enquire at least 1 hr ahead';
-        } else if (mins < 1110) {
-          statusEl.textContent = 'Evening Dinner opens at 6:30 PM • Enquire at least 1 hr ahead';
-        } else {
-          statusEl.textContent = 'Kitchen resting for the night • Breakfast resumes at 7:30 AM';
-        }
-      } catch (_) {}
-    }
-    updateSanctuaryTelemetry();
-    setInterval(updateSanctuaryTelemetry, 30000);
-
-    const restaurantView = document.getElementById('restaurant-view');
-    const reservationPage = document.getElementById('reservation-page');
-    const reservationForm = document.getElementById('reservationForm');
-    const resDateInput = document.getElementById('resDate');
-    const resTimeSelect = document.getElementById('resTime');
-    const noSlotsPlaceholder = document.getElementById('noSlotsPlaceholder');
-    let lastTriggerElement = null;
-
-    function syncMenuWithSelectedTime() {
-      const time = resTimeSelect.value;
-      const menuSelect = document.getElementById('resMenu');
-      if (time.startsWith('Breakfast')) {
-        menuSelect.value = 'Morning Breakfast Seating';
-      } else if (time.startsWith('Lunch')) {
-        menuSelect.value = 'Midday Lunch Seating';
-      } else if (time.startsWith('Dinner')) {
-        menuSelect.value = 'Evening Dinner Seating';
-      }
-    }
-
-    function refreshAvailableTimeSlots({ preferredMealPrefix = '', autoRollTomorrow = false } = {}) {
-      const { dateStr: todaySLST, tomorrowStr, minutesFromMidnight } = getSriLankaNowInfo();
-      resDateInput.min = todaySLST;
-
-      if (!resDateInput.value || resDateInput.value < todaySLST) {
-        resDateInput.value = todaySLST;
-      }
-
-      const minAllowedMinutes = minutesFromMidnight + PREP_LEAD_MINUTES;
-      const slotOptions = Array.from(resTimeSelect.options).filter(opt => opt.id !== 'noSlotsPlaceholder');
-
-      if (resDateInput.value === todaySLST && autoRollTomorrow) {
-        const matchingOptions = preferredMealPrefix
-          ? slotOptions.filter(opt => opt.value.startsWith(preferredMealPrefix))
-          : slotOptions;
-        const hasTodaySlot = matchingOptions.some(opt => Number(opt.dataset.minutes) >= minAllowedMinutes);
-        if (!hasTodaySlot) {
-          resDateInput.value = tomorrowStr;
-        }
-      }
-
-      const isToday = resDateInput.value === todaySLST;
-      let enabledCount = 0;
-
-      slotOptions.forEach(opt => {
-        const slotMinutes = Number(opt.dataset.minutes);
-        const baseLabel = opt.dataset.label || opt.textContent;
-        const isTooSoon = isToday && slotMinutes < minAllowedMinutes;
-
-        opt.disabled = isTooSoon;
-        opt.textContent = isTooSoon ? `${baseLabel} (Requires 1h prep)` : baseLabel;
-        if (!isTooSoon) enabledCount++;
-      });
-
-      const prepNoticeText = document.getElementById('prepNoticeText');
-      if (isToday && enabledCount === 0) {
-        if (noSlotsPlaceholder) {
-          noSlotsPlaceholder.hidden = false;
-          resTimeSelect.value = '';
-        }
-        if (prepNoticeText) {
-          prepNoticeText.textContent =
-            'All seatings for today have passed our 1-hour fresh-cooking preparation cutoff. Please select tomorrow or a future date.';
-        }
-      } else {
-        if (noSlotsPlaceholder) {
-          noSlotsPlaceholder.hidden = true;
-        }
-        if (prepNoticeText) {
-          prepNoticeText.textContent = isToday
-            ? 'Showing today’s seatings with at least 1 hour of fresh-cooking preparation time (Sri Lanka time).'
-            : 'All seatings are open for your selected date (1-hour minimum preparation lead time applies on same-day enquiries).';
-        }
-
-        const currentOption = resTimeSelect.options[resTimeSelect.selectedIndex];
-        const matchesRequestedMeal =
-          !preferredMealPrefix || (currentOption && currentOption.value.startsWith(preferredMealPrefix));
-
-        if (!currentOption || currentOption.disabled || !currentOption.value || !matchesRequestedMeal) {
-          const candidate =
-            slotOptions.find(opt => !opt.disabled && (!preferredMealPrefix || opt.value.startsWith(preferredMealPrefix))) ||
-            slotOptions.find(opt => !opt.disabled);
-
-          if (candidate) {
-            resTimeSelect.value = candidate.value;
-            syncMenuWithSelectedTime();
-          }
-        }
-      }
-
-      updateWhatsappPreview();
-    }
-
-    function openBookingModal(menuName = '', updateHash = true) {
-      lastTriggerElement = document.activeElement;
-      let preferredMealPrefix = '';
-
-      if (menuName) {
-        if (menuName.includes('Breakfast')) {
-          preferredMealPrefix = 'Breakfast';
-        } else if (menuName.includes('Lunch')) {
-          preferredMealPrefix = 'Lunch';
-        } else if (menuName.includes('Dinner')) {
-          preferredMealPrefix = 'Dinner';
-        }
-      }
-
-      refreshAvailableTimeSlots({ preferredMealPrefix, autoRollTomorrow: true });
-
-      if (menuName) {
-        const menuSelect = document.getElementById('resMenu');
-        const matchingOption = Array.from(menuSelect.options).find(opt => opt.value === menuName);
-        if (matchingOption) menuSelect.value = menuName;
-      }
-
-      showReservationPage(updateHash);
-    }
-
-    function showReservationPage(updateHash = true) {
-      refreshAvailableTimeSlots({ autoRollTomorrow: false });
-      updateWhatsappPreview();
-      restaurantView.classList.add('hidden');
-      reservationPage.classList.remove('hidden');
-      const stickyBar = document.getElementById('mobileStickyBar');
-      if (stickyBar) stickyBar.classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      if (updateHash && window.location.hash !== '#reserve') {
-        history.pushState({ view: 'reserve' }, '', '#reserve');
-      }
-      setTimeout(() => {
-        const nameInput = document.getElementById('resName');
-        if (nameInput) nameInput.focus();
-      }, 60);
-    }
-
-    function closeBookingModal(updateHash = true) {
-      reservationPage.classList.add('hidden');
-      restaurantView.classList.remove('hidden');
-      const stickyBar = document.getElementById('mobileStickyBar');
-      if (stickyBar) stickyBar.classList.remove('hidden');
-      if (updateHash && window.location.hash === '#reserve') {
-        history.pushState({ view: 'restaurant' }, '', window.location.pathname + window.location.search);
-      }
-      if (lastTriggerElement && typeof lastTriggerElement.focus === 'function') {
-        lastTriggerElement.focus();
-      }
-    }
-
-    window.addEventListener('popstate', () => {
-      if (window.location.hash === '#reserve') {
-        showReservationPage(false);
-      } else if (!reservationPage.classList.contains('hidden')) {
-        closeBookingModal(false);
-      }
-    });
-
-    // Initialize date & time slots on load (auto-rolls to tomorrow if past 8:00 PM SLST)
-    const { dateStr: initialDateSLST } = getSriLankaNowInfo();
-    resDateInput.min = initialDateSLST;
-    resDateInput.value = initialDateSLST;
-    refreshAvailableTimeSlots({ autoRollTomorrow: true });
-
-    setInterval(() => refreshAvailableTimeSlots({ autoRollTomorrow: false }), 30000);
-
-    resDateInput.addEventListener('change', () => {
-      document.getElementById('bookingError').classList.add('hidden');
-      refreshAvailableTimeSlots({ autoRollTomorrow: false });
-    });
-
-    resTimeSelect.addEventListener('change', () => {
-      document.getElementById('bookingError').classList.add('hidden');
-      syncMenuWithSelectedTime();
-      updateWhatsappPreview();
-    });
-
-    if (window.location.hash === '#reserve') {
-      showReservationPage(false);
-    }
-
-    function buildWhatsappMessage() {
-      const name = document.getElementById('resName').value.trim() || 'Guest';
-      const phone = document.getElementById('resPhone').value.trim() || 'Not provided';
-      const date = document.getElementById('resDate').value || getSriLankaNowInfo().dateStr;
-      const time = document.getElementById('resTime').value || 'Please advise next available seating';
-      const guests = document.getElementById('resGuests').value;
-      const menu = document.getElementById('resMenu').value;
-      const notes = document.getElementById('resNotes').value.trim() || 'None';
-
-      return [
-        '\u2728 *THE RUSTIQUE RESTAURANT* \u2728',
-        '_Exodus Dining \u2022 Nuwara Eliya_',
-        '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501',
-        '\uD83C\uDF7D\uFE0F *Table Availability & Menu Enquiry*',
-        '',
-        'Warm greetings from the misty hills! I would love to enquire about a table for an upcoming visit:',
-        '',
-        `\uD83D\uDC64 *Guest Name:* ${name}`,
-        `\uD83D\uDCF1 *WhatsApp / Contact:* ${phone}`,
-        `\uD83D\uDCC5 *Preferred Date:* ${date}`,
-        `\uD83D\uDD70\uFE0F *Seating Time:* ${time}`,
-        `\uD83E\uDE91 *Party Size:* ${guests}`,
-        `\uD83C\uDF72 *Culinary Preference:* ${menu}`,
-        `\uD83D\uDCDD *Dietary / Special Notes:* ${notes}`,
-        '',
-        '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501',
-        '\uD83C\uDFE1 Could you kindly confirm if one of your four intimate tables is available and share today\u2019s freshly prepared menu for this date? Warm thanks! \uD83C\uDF3F\u2615'
-      ].join('\n');
-    }
-
-    function buildEmailBody() {
-      const name = document.getElementById('resName').value.trim() || 'Guest';
-      const phone = document.getElementById('resPhone').value.trim() || 'Not provided';
-      const date = document.getElementById('resDate').value || getSriLankaNowInfo().dateStr;
-      const time = document.getElementById('resTime').value || 'Please advise next available seating';
-      const guests = document.getElementById('resGuests').value;
-      const menu = document.getElementById('resMenu').value;
-      const notes = document.getElementById('resNotes').value.trim() || 'None';
-
-      return [
-        'Warm greetings to The Rustique Restaurant — Exodus Dining,',
-        '',
-        'I would love to check table availability and see today\'s freshly prepared menu for an upcoming visit:',
-        '',
-        `Guest Name: ${name}`,
-        `Contact / WhatsApp: ${phone}`,
-        `Preferred Date: ${date}`,
-        `Seating Time: ${time}`,
-        `Party Size: ${guests}`,
-        `Culinary Preference: ${menu}`,
-        `Dietary / Special Notes: ${notes}`,
-        '',
-        'Kindly confirm if one of your four intimate tables is available and share what is being prepared fresh for this date.',
-        '',
-        'Warm regards,',
-        name
-      ].join('\n');
-    }
-
-    function buildWhatsappUrl(message) {
-      return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
-    }
-
-    function buildMailtoUrl() {
-      const date = document.getElementById('resDate').value || getSriLankaNowInfo().dateStr;
-      const time = document.getElementById('resTime').value || 'Seating Enquiry';
-      const subject = `Table Availability & Menu Enquiry — ${date} (${time})`;
-      return `mailto:${RESERVATIONS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildEmailBody())}`;
-    }
-
-    function updateWhatsappPreview() {
-      const msg = buildWhatsappMessage();
-      const previewBox = document.getElementById('whatsappPreviewBox');
-      if (previewBox) previewBox.textContent = msg;
-      const directAnchor = document.getElementById('directWhatsappAnchor');
-      if (directAnchor) directAnchor.href = buildWhatsappUrl(msg);
-      const mailtoUrl = buildMailtoUrl();
-      const directEmail = document.getElementById('directEmailAnchor');
-      if (directEmail) directEmail.href = mailtoUrl;
-      const formEmailBtn = document.getElementById('formEmailButton');
-      if (formEmailBtn) formEmailBtn.href = mailtoUrl;
-    }
-
-    ['resName', 'resPhone', 'resDate', 'resTime', 'resGuests', 'resMenu', 'resNotes'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', updateWhatsappPreview);
-        el.addEventListener('change', updateWhatsappPreview);
-      }
-    });
-    updateWhatsappPreview();
-
-    function copyWhatsappMessage() {
-      const text = buildWhatsappMessage();
-      const feedback = document.getElementById('copyFeedback');
-      const finishCopy = () => {
-        if (feedback) {
-          feedback.classList.remove('hidden');
-          setTimeout(() => feedback.classList.add('hidden'), 5000);
-        }
-      };
-
-      const fallbackTextarea = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        finishCopy();
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(finishCopy).catch(fallbackTextarea);
-      } else {
-        fallbackTextarea();
-      }
-    }
-
-    function launchWhatsappHandoff(url) {
-      const readyBanner = document.getElementById('whatsappReadyBanner');
-      const directAnchor = document.getElementById('directWhatsappAnchor');
-      if (directAnchor) directAnchor.href = url;
-      if (readyBanner) readyBanner.classList.remove('hidden');
-
-      const popup = window.open(url, '_blank', 'noopener,noreferrer');
-      if (popup) return;
-
-      const syntheticLink = document.createElement('a');
-      syntheticLink.href = url;
-      syntheticLink.target = '_blank';
-      syntheticLink.rel = 'noopener noreferrer';
-      syntheticLink.style.display = 'none';
-      document.body.appendChild(syntheticLink);
-      syntheticLink.click();
-      document.body.removeChild(syntheticLink);
-    }
-
-    reservationForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const errorBox = document.getElementById('bookingError');
-      errorBox.classList.add('hidden');
-
-      refreshAvailableTimeSlots({ autoRollTomorrow: false });
-
-      if (!reservationForm.reportValidity()) return;
-
-      const name = document.getElementById('resName').value.trim();
-      const phone = document.getElementById('resPhone').value.trim();
-      const date = document.getElementById('resDate').value;
-      const selectedOption = resTimeSelect.options[resTimeSelect.selectedIndex];
-
-      if (!name || !phone || !date) {
-        errorBox.textContent = 'Please complete your name, WhatsApp contact number, and preferred date.';
-        errorBox.classList.remove('hidden');
-        return;
-      }
-
-      if (!selectedOption || selectedOption.disabled || !selectedOption.value) {
-        errorBox.textContent = 'Every dish is freshly cooked to order and requires at least 1 hour of preparation time. Please choose a later seating or select tomorrow.';
-        errorBox.classList.remove('hidden');
-        return;
-      }
-
-      const message = buildWhatsappMessage();
-      const url = buildWhatsappUrl(message);
-      launchWhatsappHandoff(url);
-    });
-
-    const galleryItems = [
-      { src: 'IMG_8896_beb93e.jpg', caption: 'Mirrored Shelves & Woven Rattan Pendant' },
-      { src: 'IMG_8895_beb93e.jpg', caption: 'Warm Slatted Timber & Exposed Brick Sanctuary' },
-      { src: 'IMG_3964.jpeg', caption: 'Crochet-Edged Linen Table & Timber Screen' },
-      { src: 'IMG_8893_beb93e.jpg', caption: 'Inner Alcove Teak Tables & Colonial French Doors' },
-      { src: 'IMG_8894_beb93e.jpg', caption: 'Evening Warm Glow Across Our Four Tables' },
-      { src: 'Breakfast.jpg', caption: 'Morning Breakfast — Ceylon Milk Tea, Waffles & Fresh Highland Fruit' },
-      { src: 'Breakfast2.jpg', caption: 'Morning Breakfast — Steaming Ceylon Tea & Warm Rotis' },
-      { src: 'Breakfast3.jpg', caption: 'Morning Breakfast — Mist Lifting Through the Colonial French Doors' },
-      { src: 'Breakfast4.jpg', caption: 'Morning Breakfast — Freshly Griddled Rotis & Fragrant Curries' },
-      { src: 'Breakfast5.jpeg', caption: 'Morning Breakfast — Seeni Sambol, Dhal & Warm Toast on Crochet Linen' },
-      { src: 'Dinner.jpeg', caption: 'Boutique Dinner — Post-Trail Comfort Over Fragrant Yellow Rice' },
-      { src: 'Rustique_Dinner.jpg', caption: 'Boutique Dinner — Evening Toast Across Our Four Intimate Tables' }
-    ];
-    let currentLightboxIndex = 0;
-
-    function openLightbox(index) {
-      currentLightboxIndex = index;
-      const modal = document.getElementById('lightboxModal');
-      document.getElementById('lightboxImg').src = galleryItems[index].src;
-      document.getElementById('lightboxCaption').textContent = galleryItems[index].caption;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex', 'is-open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function stepLightbox(delta) {
-      currentLightboxIndex = (currentLightboxIndex + delta + galleryItems.length) % galleryItems.length;
-      const img = document.getElementById('lightboxImg');
-      img.style.animation = 'none';
-      void img.offsetWidth;
-      img.style.animation = '';
-      img.src = galleryItems[currentLightboxIndex].src;
-      document.getElementById('lightboxCaption').textContent = galleryItems[currentLightboxIndex].caption;
-    }
-
-    function closeLightbox() {
-      const modal = document.getElementById('lightboxModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex', 'is-open');
-      document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', event => {
-      const lightbox = document.getElementById('lightboxModal');
-      if (!lightbox.classList.contains('hidden')) {
-        if (event.key === 'Escape') closeLightbox();
-        if (event.key === 'ArrowRight') stepLightbox(1);
-        if (event.key === 'ArrowLeft') stepLightbox(-1);
-        return;
-      }
-      if (event.key === 'Escape' && !reservationPage.classList.contains('hidden')) {
-        closeBookingModal();
-      }
-    });
-
-    const weatherCodeMap = {
-      0: ['Clear Highland Skies', '☀️'],
-      1: ['Mostly Clear', '🌤️'],
-      2: ['Partly Cloudy', '⛅'],
-      3: ['Overcast Mist', '☁️'],
-      45: ['Misty Highlands', '🌫️'],
-      48: ['Dense Highland Fog', '🌫️'],
-      51: ['Light Mountain Drizzle', '🌦️'],
-      53: ['Gentle Drizzle', '🌦️'],
-      55: ['Steady Drizzle', '🌧️'],
-      61: ['Light Highland Rain', '🌦️'],
-      63: ['Mountain Rain', '🌧️'],
-      65: ['Heavy Highland Rain', '🌧️'],
-      80: ['Passing Rain Showers', '🌦️'],
-      81: ['Rain Showers', '🌧️'],
-      82: ['Heavy Showers', '🌧️'],
-      95: ['Highland Thunderstorm', '⛈️']
-    };
-
-    async function loadHighlandWeather() {
-      const refreshBtn = document.getElementById('weatherRefresh');
-      const descEl = document.getElementById('weatherDescription');
-      refreshBtn.disabled = true;
-      refreshBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Updating…';
-
-      try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=6.9560861&longitude=80.7749261' +
-          '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m' +
-          '&hourly=precipitation_probability&forecast_days=2&timezone=Asia%2FColombo';
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 9000);
-        let res;
-        try {
-          res = await fetch(url, { cache: 'no-store', signal: controller.signal });
-        } finally {
-          clearTimeout(timer);
-        }
-        if (!res.ok) throw new Error('Weather unavailable');
-        const data = await res.json();
-        const current = data.current;
-        const [label, icon] = weatherCodeMap[current.weather_code] || ['Cool Highland Breeze', '🌥️'];
-
-        document.getElementById('weatherTemp').textContent = `${Math.round(current.temperature_2m)}°C`;
-        document.getElementById('weatherIcon').textContent = icon;
-        descEl.textContent = label;
-        document.getElementById('weatherHumidity').textContent = `${current.relative_humidity_2m}%`;
-        document.getElementById('weatherWind').textContent = `${Math.round(current.wind_speed_10m)} km/h`;
-        document.getElementById('weatherRain').textContent = `${Number(current.precipitation).toFixed(1)} mm`;
-
-        const hourlyTimes = data.hourly.time;
-        let idx = hourlyTimes.indexOf(current.time);
-        if (idx < 0) idx = hourlyTimes.findIndex(t => t.slice(0, 13) === current.time.slice(0, 13));
-        const chance = idx >= 0 ? data.hourly.precipitation_probability[idx] : null;
-        document.getElementById('weatherChance').textContent = chance == null ? '—' : `${chance}%`;
-
-        const formattedTime = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Colombo',
-          hour: '2-digit',
-          minute: '2-digit'
-        }).format(new Date(current.time));
-        document.getElementById('weatherUpdated').textContent = `Updated at ${formattedTime} Sri Lanka time`;
-      } catch (_) {
-        descEl.textContent = 'Highland forecast temporarily offline';
-        document.getElementById('weatherUpdated').textContent = 'Check your connection and tap Refresh Weather.';
-      } finally {
-        refreshBtn.disabled = false;
-        refreshBtn.innerHTML = '<i class="fa-solid fa-rotate-right mr-1"></i>Refresh Weather';
-      }
-    }
-    loadHighlandWeather();
-    setInterval(loadHighlandWeather, 10 * 60 * 1000);
-
-    let audioCtx = null;
-    let soundNodes = [];
-    let masterGain = null;
-    let soundGeneration = 0;
-
-    function clearSoundNodes() {
-      soundNodes.forEach(node => {
-        try { if (node.stop) node.stop(); } catch (_) {}
-        try { node.disconnect(); } catch (_) {}
-      });
-      soundNodes = [];
-      if (masterGain) {
-        try { masterGain.disconnect(); } catch (_) {}
-        masterGain = null;
-      }
-      document.querySelectorAll('.sound-button').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
-      document.getElementById('soundCard').classList.remove('eq-playing');
-    }
-
-    function stopHighlandSound() {
-      soundGeneration++;
-      clearSoundNodes();
-      document.getElementById('soundStatus').textContent = 'Soundscape paused';
-      document.getElementById('soundIcon').textContent = '🔇';
-    }
-
-    function changeSoundVolume(val) {
-      document.getElementById('volumeValue').textContent = `${val}%`;
-      if (masterGain && audioCtx) {
-        masterGain.gain.setTargetAtTime(Number(val) / 100, audioCtx.currentTime, 0.08);
-      }
-    }
-
-    async function playHighlandSound(mode) {
-      const gen = ++soundGeneration;
-      clearSoundNodes();
-      const status = document.getElementById('soundStatus');
-      const icon = document.getElementById('soundIcon');
-      const labels = {
-        rain: ['Gentle Highland Rain', '🌧️'],
-        wind: ['Nuwara Eliya Mountain Breeze', '🍃'],
-        both: ['Highland Rain & Mist', '🌫️']
-      };
-
-      try {
-        const AudioEngine = window.AudioContext || window.webkitAudioContext;
-        if (!AudioEngine) throw new Error('Audio unsupported');
-        if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AudioEngine();
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
-        if (gen !== soundGeneration) return;
-
-        const master = audioCtx.createGain();
-        master.gain.value = Number(document.getElementById('soundVolume').value) / 100;
-        master.connect(audioCtx.destination);
-        masterGain = master;
-
-        const createNoiseBuffer = () => {
-          const length = audioCtx.sampleRate * 4;
-          const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
-          const data = buffer.getChannelData(0);
-          let last = 0;
-          for (let i = 0; i < length; i++) {
-            const white = Math.random() * 2 - 1;
-            last = last * 0.2 + white * 0.8;
-            data[i] = last;
-          }
-          return buffer;
-        };
-
-        if (mode === 'rain' || mode === 'both') {
-          const src = audioCtx.createBufferSource();
-          src.buffer = createNoiseBuffer();
-          src.loop = true;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 3000;
-          const gain = audioCtx.createGain();
-          gain.gain.value = mode === 'both' ? 0.34 : 0.48;
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(master);
-          src.start();
-          soundNodes.push(src, filter, gain);
-        }
-
-        if (mode === 'wind' || mode === 'both') {
-          const src = audioCtx.createBufferSource();
-          src.buffer = createNoiseBuffer();
-          src.loop = true;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 430;
-          const gain = audioCtx.createGain();
-          gain.gain.value = mode === 'both' ? 0.25 : 0.38;
-          const lfo = audioCtx.createOscillator();
-          const lfoGain = audioCtx.createGain();
-          lfo.type = 'sine';
-          lfo.frequency.value = 0.09;
-          lfoGain.gain.value = 0.12;
-          lfo.connect(lfoGain);
-          lfoGain.connect(gain.gain);
-          src.connect(filter);
-          filter.connect(gain);
-          gain.connect(master);
-          src.start();
-          lfo.start();
-          soundNodes.push(src, filter, gain, lfo, lfoGain);
-        }
-
-        if (gen !== soundGeneration) {
-          clearSoundNodes();
-          return;
-        }
-        status.textContent = labels[mode][0];
-        icon.textContent = labels[mode][1];
-        document.getElementById('soundCard').classList.add('eq-playing');
-        document.querySelectorAll('.sound-button').forEach(btn => {
-          btn.setAttribute('aria-pressed', String(btn.dataset.sound === mode));
-        });
-      } catch (_) {
-        clearSoundNodes();
-        status.textContent = 'Unable to start audio in this browser.';
-        icon.textContent = '🔇';
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const revealEls = document.querySelectorAll('.reveal-block, .stagger-group');
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-        revealEls.forEach(el => io.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add('is-visible'));
-      }
-    });
-
-    const siteHeader = document.getElementById('siteHeader');
-    const progressBar = document.getElementById('scrollProgress');
-    const backTopBtn = document.getElementById('backToTop');
-    let scrollTick = false;
-
-    function syncHeaderScrollState() {
-      const currentY = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? (currentY / maxScroll) * 100 : 0;
-      progressBar.style.width = `${pct}%`;
-      backTopBtn.classList.toggle('visible', currentY > 520);
-      if (siteHeader) siteHeader.classList.toggle('is-scrolled', currentY > 420);
-    }
-
-    syncHeaderScrollState();
-    window.addEventListener('scroll', () => {
-      if (scrollTick) return;
-      scrollTick = true;
-      requestAnimationFrame(() => {
-        syncHeaderScrollState();
-        scrollTick = false;
-      });
-    }, { passive: true });
-
-    const navLinks = Array.from(document.querySelectorAll('header .nav-link[href^="#"]'));
-    if ('IntersectionObserver' in window) {
-      const navObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            navLinks.forEach(link => {
-              if (link.getAttribute('href') === `#${entry.target.id}`) {
-                link.setAttribute('aria-current', 'location');
-              } else {
-                link.removeAttribute('aria-current');
-              }
-            });
-          }
-        });
-      }, { rootMargin: '-35% 0px -55% 0px' });
-      document.querySelectorAll('main section[id]').forEach(sec => navObserver.observe(sec));
-    }
-
-    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
