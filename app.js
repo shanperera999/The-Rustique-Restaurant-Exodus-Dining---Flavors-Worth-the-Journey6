@@ -329,6 +329,24 @@ function openBookingModal(menuChoice = '', syncHash = true) {
   }, 150);
 }
 
+function syncHeaderScrollState() {
+  const currentY = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = maxScroll > 0 ? (currentY / maxScroll) * 100 : 0;
+  if (progressBar) progressBar.style.width = `${pct}%`;
+  if (backTopBtn) backTopBtn.classList.toggle('visible', currentY > 520);
+  if (siteHeader) siteHeader.classList.toggle('is-scrolled', currentY > 180);
+}
+
+window.addEventListener('touchmove', () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    syncHeaderScrollState();
+    scrollTick = false;
+  });
+}, { passive: true });
+
 function closeBookingModal(syncHash = true) {
   if (!reservationPage || reservationPage.classList.contains('hidden')) return;
 
@@ -869,4 +887,4 @@ if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear
     if (apple) apple.href = fallbackHref;
   };
   probe.src = 'image_ba9726.png';
-})();
+})()
