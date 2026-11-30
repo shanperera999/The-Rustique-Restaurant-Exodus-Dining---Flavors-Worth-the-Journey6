@@ -134,7 +134,7 @@ body {
 }
 
 #siteHeader.is-scrolled #headerBrandReveal {
-  max-width: 22rem;
+  max-width: 30rem;
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
