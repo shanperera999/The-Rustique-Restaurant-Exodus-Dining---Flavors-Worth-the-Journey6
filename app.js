@@ -875,7 +875,7 @@ if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear
 
   const probe = new Image();
   probe.onload = () => {
-    favicon.href = 'image_ba9726.png';
+    favicon.href = 'IMG_3964_beb93e.jpeg';
   };
   probe.onerror = () => {
     const fallbackHref = 'IMG_3964_beb93e.jpeg';
@@ -886,5 +886,5 @@ if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear
     if (shortcut) shortcut.href = fallbackHref;
     if (apple) apple.href = fallbackHref;
   };
-  probe.src = 'image_ba9726.png';
+  probe.src = 'IMG_3964_beb93e.jpeg';
 })()
