@@ -382,85 +382,89 @@ function getEnquiryValues() {
 
   return {
     name: name || '[Your Name]',
-    phone: phone || '[Your WhatsApp / Phone Number]',
+    phone: phone || '[Your WhatsApp Number]',
     date: date || '[Preferred Date]',
     time: time || '[Seating Time — 1h prep notice]',
     guests,
     menu,
-    notes,
+    notes: notes || 'None',
     rawName: name,
     rawPhone: phone,
     rawDate: date,
-    rawTime: time
+    rawTime: time,
+    rawNotes: notes
   };
 }
 
+/* =========================================================
+   1. WHATSAPP MESSAGE FORMAT (Boutique Concierge Style)
+   ========================================================= */
 function buildWhatsappMessage() {
   const { name, phone, date, time, guests, menu, notes } = getEnquiryValues();
 
-  const lines = [
-    'Hello *The Rustique Restaurant — Exodus Dining* (Nuwara Eliya),',
-    'I would like to check *table availability* (4 tables) and see *today’s freshly prepared menu* (at least 1 hour prep notice):',
+  return [
+    '✨ *THE RUSTIQUE RESTAURANT* ✨',
+    '_Exodus Dining • Nuwara Eliya_',
+    '──────────────────────────',
+    '🍽️ *Table Availability & Menu Enquiry*',
     '',
-    `• *Guest Name:* ${name}`,
-    `• *WhatsApp / Phone:* ${phone}`,
-    `• *Preferred Date:* ${date}`,
-    `• *Meal & Seating Time:* ${time}`,
-    `• *Guests:* ${guests}`,
-    `• *Meal / Menu Interest:* ${menu}`
-  ];
-
-  if (notes) {
-    lines.push(`• *Dietary / Spice / Notes:* ${notes}`);
-  }
-
-  lines.push('');
-  lines.push('Please let me know if a table is available and share today’s menu options. Thank you!');
-  return lines.join('\n');
+    'Warm greetings from the misty hills! I would love to enquire about a table for an upcoming visit:',
+    '',
+    `👤 *Guest Name:* ${name}`,
+    `📱 *WhatsApp / Contact:* ${phone}`,
+    `📅 *Preferred Date:* ${date}`,
+    `🕰️ *Seating Time:* ${time}`,
+    `🪑 *Party Size:* ${guests}`,
+    `🍲 *Culinary Preference:* ${menu}`,
+    `📝 *Dietary / Special Notes:* ${notes}`,
+    '',
+    '──────────────────────────',
+    '🏡 Could you kindly confirm if one of your four intimate tables is available and share today’s freshly prepared menu for this date? Warm thanks! 🌿☕'
+  ].join('\n');
 }
 
+/* =========================================================
+   2. PROFESSIONAL EMAIL FORMAT (Clean Plain-Text Business Email)
+   ========================================================= */
 function buildEmailSubject() {
   const { rawName, rawDate, rawTime, guests } = getEnquiryValues();
   const parts = ['Table Availability & Menu Enquiry — The Rustique Restaurant'];
   if (rawDate) parts.push(rawDate);
   if (rawTime) parts.push(rawTime);
   parts.push(guests);
-  if (rawName) parts.push(`(${rawName})`);
-  return parts.join(' • ');
+  if (rawName) parts.push(rawName);
+  return parts.join(' | ');
 }
 
 function buildEmailMessage() {
-  const { name, phone, date, time, guests, menu, notes, rawPhone } = getEnquiryValues();
+  const { name, phone, date, time, guests, menu, notes, rawName, rawPhone } = getEnquiryValues();
 
   const lines = [
     'Dear Reservations Team,',
-    'The Rustique Restaurant — Exodus Dining (Nuwara Eliya)',
     '',
-    'I would like to check table availability across your four intimate tables and request today’s freshly prepared menu (with at least 1 hour of preparation notice):',
+    'I hope this message finds you well.',
     '',
-    'ENQUIRY SUMMARY',
-    '--------------------------------------------------',
-    `Guest Name         : ${name}`,
-    `WhatsApp / Phone   : ${phone}`,
-    `Preferred Date     : ${date}`,
-    `Meal & Seating Time: ${time}`,
-    `Number of Guests   : ${guests}`,
-    `Meal / Menu Choice : ${menu}`
-  ];
-
-  if (notes) {
-    lines.push(`Dietary / Notes    : ${notes}`);
-  }
-
-  lines.push(
-    '--------------------------------------------------',
+    'I am writing to enquire about table availability across your four intimate tables at The Rustique Restaurant — Exodus Dining (No. 62/A Bonavista Rd, Nuwara Eliya), and to kindly request today’s freshly prepared menu options ahead of our planned visit.',
     '',
-    'Please let me know if a table is available for this seating and share today’s freshly prepared menu options.',
+    'RESERVATION ENQUIRY DETAILS',
+    '==================================================',
+    `Guest Name              : ${name}`,
+    `Contact / WhatsApp      : ${phone}`,
+    `Preferred Date          : ${date}`,
+    `Meal & Seating Time     : ${time}`,
+    `Number of Guests        : ${guests}`,
+    `Culinary Preference     : ${menu}`,
+    `Dietary / Special Notes : ${notes}`,
+    '==================================================',
+    '',
+    'Noting your minimum 1-hour fresh preparation lead time, could you please confirm whether a table is available for this seating and share today’s menu selections?',
+    '',
+    'Thank you for your warm hospitality, and I look forward to your reply.',
     '',
     'Kind regards,',
-    name,
-    rawPhone ? `Tel / WhatsApp: ${rawPhone}` : ''
-  );
+    rawName || '[Your Full Name]',
+    rawPhone ? `Telephone / WhatsApp: ${rawPhone}` : ''
+  ];
 
   return lines.filter((line, idx, arr) => !(line === '' && idx === arr.length - 1)).join('\n');
 }
