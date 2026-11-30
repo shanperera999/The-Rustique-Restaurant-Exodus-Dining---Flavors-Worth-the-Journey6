@@ -10,9 +10,9 @@
   />
 
   <!-- Browser Tab Favicon & Google Search Icon -->
-  <link id="siteFavicon" rel="icon" type="image/jpeg" href="IMG_3964_beb93e.jpeg" />
-  <link id="siteShortcutIcon" rel="shortcut icon" type="image/jpeg" href="IMG_3964_beb93e.jpeg" />
-  <link id="siteAppleIcon" rel="apple-touch-icon" href="IMG_3964_beb93e.jpeg" />
+  <link id="siteFavicon" rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <link id="siteShortcutIcon" rel="shortcut icon" type="image/png" href="favicon.png" />
+  <link id="siteAppleIcon" rel="apple-touch-icon" sizes="192x192" href="favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,6 +52,62 @@
   </script>
 
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "https://therustiquerestaurant.com/#restaurant",
+    "name": "The Rustique Restaurant - Exodus Dining",
+    "alternateName": "The Rustique Restaurant",
+    "url": "https://therustiquerestaurant.com/",
+    "logo": "https://therustiquerestaurant.com/favicon.png",
+    "image": "https://therustiquerestaurant.com/IMG_8895_beb93e.jpg",
+    "description": "An intimate four-table boutique restaurant at No. 62/A Bonavista Rd, Nuwara Eliya, Sri Lanka, serving freshly prepared breakfasts, lunches, and dinners.",
+    "telephone": "+94716986611",
+    "email": "reservations@therustiquerestaurant.com",
+    "servesCuisine": ["Sri Lankan", "Western"],
+    "priceRange": "$$",
+    "acceptsReservations": "True",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 62/A Bonavista Rd",
+      "addressLocality": "Nuwara Eliya",
+      "postalCode": "22200",
+      "addressCountry": "LK"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 6.9560861,
+      "longitude": 80.7749261
+    },
+    "hasMap": "https://www.google.com/maps/place/The+Rustique+Restaurant+-+Exodus+Dining/@6.9549971,80.7750989,16z/data=!4m6!3m5!1s0x3ae381d28988ccb3:0x73891db152b2cc31!8m2!3d6.9560861!4d80.7749261!16s%2Fg%2F11p3651cpv",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "07:30",
+        "closes": "10:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "12:00",
+        "closes": "15:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "18:30",
+        "closes": "22:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/the_rustique_restaurant/",
+      "https://web.facebook.com/profile.php?id=61596687677093"
+    ]
+  }
+  </script>
 </head>
 <body class="antialiased linen-grain">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[130] focus:bg-paper focus:text-espresso-dark focus:px-4 focus:py-2 focus:border focus:border-brass">
