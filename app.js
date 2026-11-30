@@ -301,7 +301,7 @@ function openBookingModal(menuChoice = '', syncHash = true) {
     if (matched) menuSelect.value = matched.value;
   }
 
-  if (!resDateInput.value) {
+  if (resDateInput && !resDateInput.value) {
     resDateInput.value = getDefaultBookingDate();
   }
   refreshAvailableTimeSlots({ autoRollTomorrow: true });
@@ -328,24 +328,6 @@ function openBookingModal(menuChoice = '', syncHash = true) {
     if (nameInput) nameInput.focus();
   }, 150);
 }
-
-function syncHeaderScrollState() {
-  const currentY = window.scrollY;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = maxScroll > 0 ? (currentY / maxScroll) * 100 : 0;
-  if (progressBar) progressBar.style.width = `${pct}%`;
-  if (backTopBtn) backTopBtn.classList.toggle('visible', currentY > 520);
-  if (siteHeader) siteHeader.classList.toggle('is-scrolled', currentY > 180);
-}
-
-window.addEventListener('touchmove', () => {
-  if (scrollTick) return;
-  scrollTick = true;
-  requestAnimationFrame(() => {
-    syncHeaderScrollState();
-    scrollTick = false;
-  });
-}, { passive: true });
 
 function closeBookingModal(syncHash = true) {
   if (!reservationPage || reservationPage.classList.contains('hidden')) return;
@@ -374,7 +356,7 @@ window.addEventListener('hashchange', () => {
 });
 
 window.addEventListener('DOMContentLoaded', () => {
-  if (!resDateInput.value) {
+  if (resDateInput && !resDateInput.value) {
     resDateInput.value = getDefaultBookingDate();
   }
   refreshAvailableTimeSlots({ autoRollTomorrow: true });
@@ -389,14 +371,32 @@ if (resDateInput) {
   });
 }
 
+function getEnquiryValues() {
+  const name = (document.getElementById('resName')?.value || '').trim();
+  const phone = (document.getElementById('resPhone')?.value || '').trim();
+  const date = (document.getElementById('resDate')?.value || '').trim();
+  const time = (resTimeSelect?.value || '').trim();
+  const guests = (document.getElementById('resGuests')?.value || '').trim() || '2 Guests';
+  const menu = (document.getElementById('resMenu')?.value || '').trim() || "Please share today's freshly prepared menu";
+  const notes = (document.getElementById('resNotes')?.value || '').trim();
+
+  return {
+    name: name || '[Your Name]',
+    phone: phone || '[Your WhatsApp / Phone Number]',
+    date: date || '[Preferred Date]',
+    time: time || '[Seating Time — 1h prep notice]',
+    guests,
+    menu,
+    notes,
+    rawName: name,
+    rawPhone: phone,
+    rawDate: date,
+    rawTime: time
+  };
+}
+
 function buildWhatsappMessage() {
-  const name = document.getElementById('resName').value.trim() || '[Your Name]';
-  const phone = document.getElementById('resPhone').value.trim() || '[Your WhatsApp Number]';
-  const date = document.getElementById('resDate').value || '[Preferred Date]';
-  const time = resTimeSelect.value || '[Seating Time — 1h prep notice]';
-  const guests = document.getElementById('resGuests').value;
-  const menu = document.getElementById('resMenu').value;
-  const notes = document.getElementById('resNotes').value.trim();
+  const { name, phone, date, time, guests, menu, notes } = getEnquiryValues();
 
   const lines = [
     'Hello *The Rustique Restaurant — Exodus Dining* (Nuwara Eliya),',
@@ -419,27 +419,66 @@ function buildWhatsappMessage() {
   return lines.join('\n');
 }
 
+function buildEmailSubject() {
+  const { rawName, rawDate, rawTime, guests } = getEnquiryValues();
+  const parts = ['Table Availability & Menu Enquiry — The Rustique Restaurant'];
+  if (rawDate) parts.push(rawDate);
+  if (rawTime) parts.push(rawTime);
+  parts.push(guests);
+  if (rawName) parts.push(`(${rawName})`);
+  return parts.join(' • ');
+}
+
+function buildEmailMessage() {
+  const { name, phone, date, time, guests, menu, notes, rawPhone } = getEnquiryValues();
+
+  const lines = [
+    'Dear Reservations Team,',
+    'The Rustique Restaurant — Exodus Dining (Nuwara Eliya)',
+    '',
+    'I would like to check table availability across your four intimate tables and request today’s freshly prepared menu (with at least 1 hour of preparation notice):',
+    '',
+    'ENQUIRY SUMMARY',
+    '--------------------------------------------------',
+    `Guest Name         : ${name}`,
+    `WhatsApp / Phone   : ${phone}`,
+    `Preferred Date     : ${date}`,
+    `Meal & Seating Time: ${time}`,
+    `Number of Guests   : ${guests}`,
+    `Meal / Menu Choice : ${menu}`
+  ];
+
+  if (notes) {
+    lines.push(`Dietary / Notes    : ${notes}`);
+  }
+
+  lines.push(
+    '--------------------------------------------------',
+    '',
+    'Please let me know if a table is available for this seating and share today’s freshly prepared menu options.',
+    '',
+    'Kind regards,',
+    name,
+    rawPhone ? `Tel / WhatsApp: ${rawPhone}` : ''
+  );
+
+  return lines.filter((line, idx, arr) => !(line === '' && idx === arr.length - 1)).join('\n');
+}
+
 function buildWhatsappUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-function buildEmailUrl(message) {
-  const name = document.getElementById('resName').value.trim();
-  const date = document.getElementById('resDate').value;
-  const time = resTimeSelect.value;
-  const subjectParts = ['Table Availability & Menu Enquiry — The Rustique'];
-  if (date) subjectParts.push(date);
-  if (time) subjectParts.push(time);
-  if (name) subjectParts.push(`(${name})`);
-  const subject = encodeURIComponent(subjectParts.join(' • '));
-  const body = encodeURIComponent(message.replace(/\*/g, ''));
+function buildEmailUrl() {
+  const subject = encodeURIComponent(buildEmailSubject());
+  const body = encodeURIComponent(buildEmailMessage());
   return `mailto:${RESERVATIONS_EMAIL}?subject=${subject}&body=${body}`;
 }
 
 function updateWhatsappPreview() {
   const message = buildWhatsappMessage();
   const waUrl = buildWhatsappUrl(message);
-  const mailUrl = buildEmailUrl(message);
+  const mailUrl = buildEmailUrl();
   const previewBox = document.getElementById('whatsappPreviewBox');
   const directAnchor = document.getElementById('directWhatsappAnchor');
   const directEmailAnchor = document.getElementById('directEmailAnchor');
@@ -496,36 +535,42 @@ function launchWhatsappHandoff(url) {
   document.body.removeChild(syntheticLink);
 }
 
-reservationForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const errorBox = document.getElementById('bookingError');
-  errorBox.classList.add('hidden');
+if (reservationForm) {
+  reservationForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const errorBox = document.getElementById('bookingError');
+    if (errorBox) errorBox.classList.add('hidden');
 
-  refreshAvailableTimeSlots({ autoRollTomorrow: false });
+    refreshAvailableTimeSlots({ autoRollTomorrow: false });
 
-  if (!reservationForm.reportValidity()) return;
+    if (!reservationForm.reportValidity()) return;
 
-  const name = document.getElementById('resName').value.trim();
-  const phone = document.getElementById('resPhone').value.trim();
-  const date = document.getElementById('resDate').value;
-  const selectedOption = resTimeSelect.options[resTimeSelect.selectedIndex];
+    const name = document.getElementById('resName').value.trim();
+    const phone = document.getElementById('resPhone').value.trim();
+    const date = document.getElementById('resDate').value;
+    const selectedOption = resTimeSelect.options[resTimeSelect.selectedIndex];
 
-  if (!name || !phone || !date) {
-    errorBox.textContent = 'Please complete your name, WhatsApp contact number, and preferred date.';
-    errorBox.classList.remove('hidden');
-    return;
-  }
+    if (!name || !phone || !date) {
+      if (errorBox) {
+        errorBox.textContent = 'Please complete your name, WhatsApp contact number, and preferred date.';
+        errorBox.classList.remove('hidden');
+      }
+      return;
+    }
 
-  if (!selectedOption || selectedOption.disabled || !selectedOption.value) {
-    errorBox.textContent = 'Every dish is freshly cooked to order and requires at least 1 hour of preparation time. Please choose a later seating or select tomorrow.';
-    errorBox.classList.remove('hidden');
-    return;
-  }
+    if (!selectedOption || selectedOption.disabled || !selectedOption.value) {
+      if (errorBox) {
+        errorBox.textContent = 'Every dish is freshly cooked to order and requires at least 1 hour of preparation time. Please choose a later seating or select tomorrow.';
+        errorBox.classList.remove('hidden');
+      }
+      return;
+    }
 
-  const message = buildWhatsappMessage();
-  const url = buildWhatsappUrl(message);
-  launchWhatsappHandoff(url);
-});
+    const message = buildWhatsappMessage();
+    const url = buildWhatsappUrl(message);
+    launchWhatsappHandoff(url);
+  });
+}
 
 /* =========================================================
    LIGHTBOX VIEWER
@@ -845,6 +890,15 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
+window.addEventListener('touchmove', () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    syncHeaderScrollState();
+    scrollTick = false;
+  });
+}, { passive: true });
+
 const navLinks = Array.from(document.querySelectorAll('header .nav-link[href^="#"]'));
 if ('IntersectionObserver' in window) {
   const navObserver = new IntersectionObserver(entries => {
@@ -875,7 +929,7 @@ if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear
 
   const probe = new Image();
   probe.onload = () => {
-    favicon.href = 'IMG_3964_beb93e.jpeg';
+    favicon.href = 'favicon.png';
   };
   probe.onerror = () => {
     const fallbackHref = 'IMG_3964_beb93e.jpeg';
@@ -886,5 +940,5 @@ if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear
     if (shortcut) shortcut.href = fallbackHref;
     if (apple) apple.href = fallbackHref;
   };
-  probe.src = 'IMG_3964_beb93e.jpeg';
-})()
+  probe.src = 'favicon.png';
+})();
