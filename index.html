@@ -61,18 +61,35 @@
     "name": "The Rustique Restaurant - Exodus Dining",
     "alternateName": "The Rustique Restaurant",
     "url": "https://therustiquerestaurant.com/",
-    "logo": "https://therustiquerestaurant.com/favicon.png",
-    "image": "https://therustiquerestaurant.com/IMG_8895_beb93e.jpg",
+    "mainEntityOfPage": "https://therustiquerestaurant.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://therustiquerestaurant.com/favicon.png",
+      "width": 192,
+      "height": 192
+    },
+    "image": [
+      "https://therustiquerestaurant.com/IMG_8895_beb93e.jpg",
+      "https://therustiquerestaurant.com/IMG_8896_beb93e.jpg",
+      "https://therustiquerestaurant.com/IMG_8894_beb93e.jpg"
+    ],
     "description": "An intimate four-table boutique restaurant at No. 62/A Bonavista Rd, Nuwara Eliya, Sri Lanka, serving freshly prepared breakfasts, lunches, and dinners.",
     "telephone": "+94716986611",
     "email": "reservations@therustiquerestaurant.com",
     "servesCuisine": ["Sri Lankan", "Western"],
     "priceRange": "$$",
-    "acceptsReservations": "True",
+    "currenciesAccepted": "LKR",
+    "paymentAccepted": "Cash, Digital Payment Link, QR",
+    "acceptsReservations": true,
+    "areaServed": {
+      "@type": "City",
+      "name": "Nuwara Eliya"
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "No. 62/A Bonavista Rd",
       "addressLocality": "Nuwara Eliya",
+      "addressRegion": "Central Province",
       "postalCode": "22200",
       "addressCountry": "LK"
     },
@@ -102,9 +119,34 @@
         "closes": "22:00"
       }
     ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+94716986611",
+        "email": "reservations@therustiquerestaurant.com",
+        "contactType": "reservations",
+        "availableLanguage": ["en"]
+      }
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://therustiquerestaurant.com/#reserve",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      },
+      "result": {
+        "@type": "Reservation",
+        "name": "Table Availability & Menu Enquiry"
+      }
+    },
     "sameAs": [
       "https://www.instagram.com/the_rustique_restaurant/",
-      "https://web.facebook.com/profile.php?id=61596687677093"
+      "https://web.facebook.com/profile.php?id=61596687677093",
+      "https://wa.me/94716986611"
     ]
   }
   </script>
